@@ -17,6 +17,8 @@ def getitems(url):
         if response.status_code == 200:
             data = response.json()
             datafield = pandas.DataFrame(data)
+            if datafield.empty:
+                return [], []
             Item_options = datafield["Item"].unique().tolist()
             records = datafield.to_dict(orient="records")
             return records, Item_options
@@ -93,6 +95,7 @@ def buildlist():
 def manage_list():
     results = getitems(api_base_url)
     items, options = results if results else ([], [])
+    api_post_url = "https://grocerieslist-api-vx7o.vercel.app/postitems"
 
     if request.method == "POST":
         form_type = request.form.get("form_type")
@@ -103,9 +106,10 @@ def manage_list():
                 data = {
                     "Item": Item
                 }
-                api_put_url = "https://grocerieslist-api-vx7o.vercel.app/postitems"
                 try:
-                    requests.post(api_put_url, json=data)
+                    requests.post(api_post_url, json=data)
+                    print(f"Status Code: {requests.post(api_post_url, json=data).status_code}")
+                    print(f"Response Body: {requests.post(api_post_url, json=data).text}")
                     return redirect(url_for("buildlist"))
                 except requests.exceptions.RequestException:
                     return redirect(url_for("buildlist"))
@@ -114,13 +118,14 @@ def manage_list():
             
         elif form_type == "update":             
             Item = request.form.get("Item")
-            if Item:
+            Id = request.form.get("Id")
+            if Item and Id:
                 data = {
                     "Item": Item
                 }
-                api_put_url = f"https://grocerieslist-api-vx7o.vercel.app/putitems/{Id}"
                 try:
-                    requests.put(api_put_url, json=data)
+                    api_put_url_Id = f"https://grocerieslist-api-vx7o.vercel.app/putitems/{Id}"
+                    requests.put(api_put_url_Id, json=data)
                     return redirect(url_for("buildlist"))
                 except requests.exceptions.RequestException:
                     return redirect(url_for("buildlist"))
@@ -130,16 +135,16 @@ def manage_list():
         elif form_type == "delete":             
             Id = request.form.get("Id")
             if Id:
-                api_put_url = f"https://grocerieslist-api-vx7o.vercel.app/deleteitems/{Id}"
                 try:
-                    requests.delete(api_put_url)
+                    api_delete_url_Id = f"https://grocerieslist-api-vx7o.vercel.app/deleteitems/{Id}"
+                    requests.delete(api_delete_url_Id)
                     return redirect(url_for("buildlist"))
                 except requests.exceptions.RequestException:
                     return redirect(url_for("buildlist"))
             else:
                 return redirect(url_for("buildlist"))
                 
-    return render_template('manage.html', items = items)
+    return render_template('manage.html', items = items, options = options)
 
 if __name__=='__main__':
     app.run(debug=True)
