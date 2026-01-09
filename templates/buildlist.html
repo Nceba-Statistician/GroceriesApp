@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1.0" />
+        <title>Grocery Builder</title>
+        <link rel="stylesheet"
+              href="{{url_for('static', filename='css/style.css')}}" />
+        <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    </head>
+
+    <body class="body">
+        <div class="build-list-tile">
+            <div class="column-card">
+                <div class="column-card-content">
+                    <h3>Manage Your Grocery Lists</h3>
+                    <p>Manage your grocery list below.</p>
+                    <div class="card-footer">
+                        <button type="button"
+                                class="btn add-btn"
+                                onclick="addRow()">+ Add New Row</button>
+                    </div>
+                    <br>
+                    <div class="Calculator-box">
+                        <div class="budget-info">
+                            <span>Spent Today: R{{ "%.2f"|format(todaySumSpent) }}</span>
+                        </div>
+                        <br>
+                        <br>
+                        <div class="budget-bar-container">
+                            <div class="budget-bar {{ bar_class }}"
+                                 style="width: {{ percentUsed }}%; border-radius: 12px"> {{ percentUsed }}%
+                            </div>
+                        </div>
+                        <div class="budget-percent">
+                            R4500
+                        </div>
+                    </div>
+                    <br>
+                    <p>Populate your grocery list items.</p>
+                    <div class="card-footer">
+                        <form action="{{url_for('manage_list')}}"
+                              method="PUT"
+                              class="action-form">
+                            <button type="submit"
+                                    class="btn insert-btn">Manage Your Grocery List</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="table-responsive-container">
+                    <form method="POST"
+                          action="{{ url_for('buildlist') }}">
+                        <table class="column-card-table">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Important?</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBodyId">
+                                {% for item in items[:1] %}
+                                <tr id="row-{{ item.Id if item else 'default' }}">
+                                    <td>
+                                        <select name="Item"
+                                                hx-include="closest tr"
+                                                required>
+                                            <option value=""
+                                                    disabled
+                                                    {{ 'selected' if not item.Item }}
+                                                    hidden>Select an Item</option>
+                                            {% for opt in options %}
+                                            <option value="{{ opt }}"
+                                                    {% if item and opt == item.Item %}selected{% endif %}>{{ opt }}
+                                            </option>
+                                            {% endfor %}
+                                        </select>
+                                    </td>
+                                    <td>
+                                        <input type="number"
+                                               step="0.01"
+                                               min="0.00"
+                                               name="Price"
+                                               value="{{ item.Price if item else 0.00 }}"
+                                               placeholder="0.00"
+                                               hx-include="closest tr"
+                                               hx-trigger="change"
+                                               required>
+                                    </td>
+                                    <td>
+                                        <input type="number"
+                                               name="Number_of_Items"
+                                               min="1"
+                                               value="{{ item.Number_of_items if item else 1 }}"
+                                               placeholder="Qty"
+                                               hx-include="closest tr"
+                                               hx-trigger="change"
+                                               required>
+                                    </td>
+                                    <td>
+                                        <input type="checkbox"
+                                               name="Important[0]"
+                                               value="Yes"
+                                               {% if item and item.Important == 'Yes' %}checked{% endif %}
+                                               hx-include="closest tr">
+                                    </td>
+                                    <td>
+                                        <input type="hidden"
+                                               name="Id"
+                                               value="{{ item.Id if item else '' }}">
+                                        <button hx-vals='{"list_method": "DELETE"}'
+                                                hx-target="closest tr"
+                                                hx-swap="outerHTML"
+                                                class="btn delete-btn">Delete</button>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                        <br>
+                        <div class="card-footer-table">
+                            <button type="submit"
+                                    class="btn-table save-btn">Save Grocery Shopping</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <script>
+            let rowCount = 1;
+            function addRow() {
+                const tableBodyId = document.getElementById("tableBodyId");
+                const newRow = document.createElement("tr");
+
+                let optionsHtml = '<option value="" disabled selected hidden>Select an Item</option>';
+                const existingOptions = document.querySelectorAll('select[name="Item"] option');
+
+                const uniqueOptions = new Set();
+                existingOptions.forEach(opt => {
+                    if (opt.value && !uniqueOptions.has(opt.value)) {
+                        uniqueOptions.add(opt.value);
+                        optionsHtml += `<option value="${opt.value}">${opt.text}</option>`;
+                    }
+                });
+
+                newRow.innerHTML = `
+                <td>
+                    <select name="Item"  hx-include="closest tr">
+                        ${optionsHtml}
+                    </select>
+                </td>
+                <td><input type="number" step="0.01" name="Price" placeholder="0.00"  hx-include="closest tr" hx-trigger="change"></td>
+                <td><input type="number" name="Number_of_Items" placeholder="Qty"  hx-include="closest tr" hx-trigger="change"></td>
+                <td><input type="checkbox" name="Important[${rowCount}]" value="Yes" hx-include="closest tr"></td>
+                <td>
+                    <input type="hidden" name="Id" value="">
+                    <button class="btn delete-btn" onclick="this.closest('tr').remove()">Cancel</button>
+                </td>
+            `;
+
+                tableBodyId.appendChild(newRow);
+                rowCount++;
+
+                htmx.process(newRow);
+            }
+        </script>
+    </body>
+
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1.0" />
+        <title>buildlist</title>
+        <link rel="stylesheet"
+              href="{{url_for('static', filename='css/style.css')}}" />
+    </head>
+
+    <body class="body">
+        <div class="build-list-tile">
+            <div class="column-card">
+                <div class="column-card-content">
+                    <h3>Please Edit Your Grocery Lists</h3>
+                    <form method="POST"
+                          action="{{url_for('manage_list')}}"
+                          id="Populate">
+
+                        <input type="hidden"
+                               name="form_type"
+                               value="populate">
+
+                        <label><input type="text"
+                                   name="Item"
+                                   placeholder="Item"
+                                   required></label>
+                        <br>
+                        <br>
+                        <button type="submit"
+                                class="btn insert-btn">Populate</button>
+                    </form>
+                    <br>
+                    <br>
+                    <form method="POST"
+                          action="{{url_for('manage_list')}}"
+                          id="Update">
+
+                        <input type="hidden"
+                               name="form_type"
+                               value="update">
+
+                        <label><input type="text"
+                                   name="Id"
+                                   placeholder="Paste the Item ID here"
+                                   required></label>
+                        <br>
+                        <br>
+                        <label><input type="text"
+                                   name="Item"
+                                   placeholder="Item"
+                                   required></label>
+                        <br>
+                        <br>
+                        <button type="submit"
+                                class="btn edit-btn">Update</button>
+                    </form>
+                    <br>
+                    <br>
+                    <form method="POST"
+                          action="{{url_for('manage_list')}}"
+                          id="Delete">
+
+                        <input type="hidden"
+                               name="form_type"
+                               value="delete">
+
+                        <label><input type="text"
+                                   name="Id"
+                                   placeholder="Paste the Item ID here"
+                                   required></label>
+                        <br>
+                        <br>
+                        <button type="submit"
+                                class="btn delete-btn">Delete</button>
+                    </form>
+                    <br>
+                    <br>
+                </div>
+                <table class="column-card-table">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Item</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in items %}
+                        <tr>
+                            <td>{{ item.Id }}</td>
+                            <td>{{ item.Item }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+    </body>
+
+</html>

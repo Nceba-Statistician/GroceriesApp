@@ -1,0 +1,390 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
+
+:root {
+  --column-card--height: 20vh;
+  --column-card--width: 20vw;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+body {
+  background-image: url("/static/images/home.jpg");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+@media (min-width: 768px) {
+  body {
+    padding: 2rem;
+  }
+}
+
+.header-section {
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+.header-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0.5rem;
+  text-shadow: 0 8px 16px black;
+}
+
+.header-subtitle {
+  font-size: 1.125rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: bolder;
+  max-width: 56rem;
+  margin-left: auto;
+  margin-right: auto;
+  text-shadow: 0 8px 16px black;
+}
+
+.tile-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+@media (min-width: 640px) {
+  .tile-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .tile-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.tile-content {
+  padding: 1.5rem;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tile-content:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+    0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transform: translateY(-0.25rem);
+}
+
+.icon-container {
+  margin-bottom: 1rem;
+}
+
+.tile-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.tile-description {
+  color: #6b7280;
+  margin-bottom: 0;
+}
+
+.tile-link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.icon-purple {
+  color: #9333ea;
+}
+
+.link-purple {
+  color: #9333ea;
+}
+
+.link-purple:hover {
+  color: #6d28d9;
+}
+
+.icon-red {
+  color: #dc2626;
+}
+
+.link-red {
+  color: #dc2626;
+}
+
+.link-red:hover {
+  color: #991b1b;
+}
+
+.icon-blue {
+  color: #2563eb;
+}
+
+.link-blue {
+  color: #2563eb;
+}
+
+.link-blue:hover {
+  color: #1e40af;
+}
+
+.icon-green {
+  color: #16a34a;
+}
+
+.link-green {
+  color: #16a34a;
+}
+
+.link-green:hover {
+  color: #15803d;
+}
+
+.icon-yellow {
+  color: #d97706;
+}
+
+.link-yellow {
+  color: #d97706;
+}
+
+.link-yellow:hover {
+  color: #b45309;
+}
+
+.icon-indigo {
+  color: #4f46e5;
+}
+
+.link-indigo:hover {
+  color: #4338ca;
+}
+
+.icon-svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.build-list-tile {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.column-card {
+  display: flex;
+  background-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 16px black;
+  width: 100%; 
+  height: 800px;
+  overflow: auto;
+}
+
+.column-card-header {
+  font-weight: bolder;
+  margin: 10px 0;
+}
+
+.column-card-table {
+  background-color: rgba(255, 255, 255, 0.7);
+  margin-top: 20px;
+  margin-left: 20px;
+  margin-right: 20px;
+  padding: 20px;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 16px black;
+}
+.column-card-table th,
+.column-card-table td {
+  padding: 12px 15px;
+  text-align: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.column-card-table button {
+  background: rgb(233, 102, 102);
+}
+
+.column-card-table td select,
+.column-card-table td input {
+  border: none;
+  background: transparent;
+  text-align: center;
+}
+
+.column-card-content {
+  background-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 16px black;
+  padding: 25px 35px;
+  color: rgb(88, 88, 88);
+  width: var(--column-card--width);
+}
+
+.column-card-content h3 {
+  text-align: center;
+  color: rgb(88, 88, 88);
+}
+
+.column-card-content input {
+  padding: 10px 25px;
+  border: none;
+  border-style: inset;
+  border-radius: 15px;
+  background: transparent;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  padding: 8px 15px;
+  background-color: rgba(255, 255, 255, 0.7);
+}
+
+.card-footer-table {
+  display: flex;
+  justify-content: space-between; 
+  align-items: center;
+  padding: 8px 15px;
+  background-color: rgba(255, 255, 255, 0.7);
+  margin-left: 20px;
+}
+
+.action-form {
+  flex: 1;
+  text-align: center;
+  margin: 0 5px;
+}
+
+.Calculator-box {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.9em;
+    font-weight: bold;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: all 0.3s;
+}
+
+.budget-info {
+    display: contents;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 1em;
+}
+
+.budget-bar-container {
+    width: 100%;
+    height: 25px;
+    background-color: rgba(0,0,0,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.budget-bar {
+    height: 100%;
+    background-color: #4caf50;
+    width: 0%;
+    border-radius: 12px 0 0 12px;
+    transition: 0.5s ease-in-out;
+}
+
+.budget-bar.low { background-color: #4caf50; }  
+.budget-bar.medium { background-color: #ff9800; }  
+.budget-bar.high { background-color: #f44336; }    
+
+.budget-percent {
+    text-align: right;
+    margin-top: 5px;
+    font-size: 0.9em;
+    color: #333;
+}
+
+.btn {
+  width: 100%; 
+  padding: 6px 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9em; 
+  font-weight: bold;
+  transition: background-color 0.2s;
+  box-shadow: 0 4px 8px black;
+}
+
+.btn-table {
+  width: 100%; 
+  padding: 6px 10px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9em; 
+  font-weight: bold;
+  transition: background-color 0.2s;
+  box-shadow: 0 4px 8px black;
+}
+
+.add-btn {
+  background-color: #007bff;
+  color: white;
+}
+
+.save-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+.insert-btn {
+  background-color: rgb(133, 23, 133);
+  color: white;
+}
+
+.edit-btn {
+  background-color: rgb(243, 167, 26);
+  color: white;
+}
+
+.delete-btn {
+  background-color: #dc3545;
+  color: white;
+}
+
+
+.add-btn:hover {
+  background-color: #0056b3;
+}
+.save-btn:hover {
+  background-color: #1e7e34;
+}
+
+.insert-btn:hover {
+  background-color: purple;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: orange;
+}
+.delete-btn:hover {
+  background-color: #c82333;
+}
+
